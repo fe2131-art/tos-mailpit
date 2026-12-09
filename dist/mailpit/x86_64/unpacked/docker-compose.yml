@@ -1,0 +1,73 @@
+version: "3.8"
+
+services:
+  mailpit-fe2131art:
+    # Official Mailpit image (axllent/mailpit on Docker
+    # Hub), version-pinned to the v1.34.1 release tag,
+    # not latest.
+    image: axllent/mailpit:v1.34.1
+    container_name: mailpit-fe2131art
+    restart: unless-stopped
+    volumes:
+      # Mailpit's message database lives here. Mounting
+      # the TOS data folder keeps captured messages
+      # across restarts and upgrades. An empty data
+      # folder is safe: Mailpit creates its database on
+      # first start. Captured messages can contain
+      # sensitive test content, so keep this folder
+      # private and back it up with the rest of the NAS
+      # data.
+      - /Volume1/DockerAppData/mailpit-fe2131art/data:/data
+    # Web interface port only (8025 inside the
+    # container): the web UI and the REST API are both
+    # served from this one port. Mailpit's SMTP port
+    # (1025) is deliberately not published (the
+    # single-port policy, same as the other apps), so
+    # applications cannot deliver mail to it over SMTP
+    # from the LAN; messages can be sent through the
+    # REST API instead. The POP3 server stays disabled
+    # because upstream only enables it with an auth
+    # file, and none is packaged. All of this is
+    # disclosed in the .lang, all 26 languages.
+    ports:
+      - "18154:8025"
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+    # No user: field — the image declares no User and
+    # its entrypoint is the Mailpit binary itself, so
+    # it runs as root as upstream ships it and can
+    # write the TOS data folder as created.
+    # The only command flag is upstream-documented:
+    # --database points the message database at the
+    # mounted TOS data folder (without it Mailpit uses
+    # a temporary database). Everything else is
+    # upstream's default, including keeping the most
+    # recent 500 messages. No credential is packaged
+    # and no login is configured: upstream ships with
+    # web UI / API authentication off unless an auth
+    # file is given, so anyone who can reach the port
+    # can view, send and delete captured messages over
+    # plain HTTP — trusted LAN only, never expose it
+    # to the internet (see the .lang, disclosed in all
+    # 26 languages).
+    command: ["--database", "/data/mailpit.db"]
+    healthcheck:
+      # The image's own built-in healthcheck command:
+      # `mailpit readyz` connects to the /readyz
+      # endpoint of the running server and exits 0 when
+      # healthy, 1 otherwise. The listen address is
+      # pinned to 127.0.0.1:8025 instead of the
+      # command's [::]:8025 default so the probe always
+      # goes over loopback (verified live: exit 0
+      # against the running server, exit 1 against a
+      # wrong port).
+      test: ["CMD", "/mailpit", "readyz", "-l", "127.0.0.1:8025"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+x-app-meta:
+  web:
+    port: 18154
+    protocol: http

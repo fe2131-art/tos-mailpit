@@ -1,0 +1,137 @@
+# ============================================================
+# Multilingual file for the Mailpit TOS 7 Docker application.
+# File name MUST be: mailpit.lang
+# 26 languages per guide 8.5.1. Sections not translated are filled
+# with the English text (allowed by guide 9.2 / 8.5.3).
+# __PUBLISHER__ is replaced by tos_pipeline.py at build time.
+# ============================================================
+
+[zh-cn]
+name = "Mailpit"
+auth = "__PUBLISHER__"
+descript = "Mailpit 是 TerraMaster NAS 上面向开发者的电子邮件与 SMTP 测试工具，在单个容器中捕获测试邮件，并通过 Web 界面和 REST API 查看。基于官方 Mailpit 容器镜像打包（MIT）；捕获的邮件保存在 TOS 数据文件夹中（默认保留最近 500 封）。仅发布 Web 界面端口：SMTP 端口（1025）和 POP3 未发布，因此应用程序无法通过局域网以 SMTP 向其投递邮件；可改用 REST API 发送邮件。没有登录且连接为明文 HTTP，任何能访问该端口的人都可以查看、发送和删除捕获的邮件。请仅在可信局域网中使用，切勿暴露到互联网。首次下载约 18 MB。"
+
+[zh-hk]
+name = "Mailpit"
+auth = "__PUBLISHER__"
+descript = "Mailpit 是 TerraMaster NAS 上面向開發者的電子郵件與 SMTP 測試工具，在單個容器中擷取測試郵件，並透過 Web 介面和 REST API 查看。基於官方 Mailpit 容器映像打包（MIT）；擷取的郵件保存在 TOS 資料資料夾中（預設保留最近 500 封）。僅發布 Web 介面連接埠：SMTP 連接埠（1025）和 POP3 未發布，因此應用程式無法透過區域網路以 SMTP 向其投遞郵件；可改用 REST API 傳送郵件。沒有登入且連線為明文 HTTP，任何能存取該連接埠的人都可以查看、傳送和刪除擷取的郵件。請僅在可信區域網路中使用，切勿暴露到網際網路。首次下載約 18 MB。"
+
+[en-us]
+name = "Mailpit"
+auth = "__PUBLISHER__"
+descript = "Mailpit is an email and SMTP testing tool for developers on your TerraMaster NAS, capturing test messages in a single container with a web interface and REST API to view them. Packaged from the official Mailpit container image (MIT); captured messages are stored in the TOS data folder (the most recent 500 are kept by default). Only the web interface port is published: the SMTP port (1025) and POP3 are not published, so applications cannot deliver mail to it over SMTP from the LAN; messages can be sent through the REST API instead. There is no login and the connection is plain HTTP, so anyone who can reach the port can view, send and delete captured messages. Trusted LAN only, never expose it to the internet. The first download is about 18 MB."
+
+[ko-kr]
+name = "Mailpit"
+auth = "__PUBLISHER__"
+descript = "Mailpit는 TerraMaster NAS에서 개발자를 위한 이메일 및 SMTP 테스트 도구로, 단일 컨테이너에서 테스트 메시지를 캡처하고 웹 인터페이스와 REST API로 확인할 수 있습니다. 공식 Mailpit 컨테이너 이미지(MIT)로 패키징되었으며, 캡처된 메시지는 TOS 데이터 폴더에 저장됩니다(기본적으로 최근 500개 유지). 웹 인터페이스 포트만 공개됩니다. SMTP 포트(1025)와 POP3는 공개되지 않으므로 애플리케이션은 LAN에서 SMTP로 메일을 전달할 수 없으며, 대신 REST API로 메시지를 보낼 수 있습니다. 로그인이 없고 연결은 평문 HTTP이므로 포트에 접근할 수 있는 누구나 캡처된 메시지를 보고 보내고 삭제할 수 있습니다. 신뢰할 수 있는 LAN에서만 사용하고 인터넷에 노출하지 마십시오. 첫 다운로드는 약 18 MB입니다."
+
+[ja-jp]
+name = "Mailpit"
+auth = "__PUBLISHER__"
+descript = "Mailpit は TerraMaster NAS 上で動作する開発者向けのメール／SMTP テストツールで、単一コンテナでテストメールをキャプチャし、Web インターフェースと REST API で確認できます。公式 Mailpit コンテナイメージ（MIT）でパッケージングされ、キャプチャしたメールは TOS データフォルダに保存されます（既定では直近 500 件を保持）。公開されるのは Web インターフェースのポートのみで、SMTP ポート（1025）と POP3 は公開されません。そのため LAN 上のアプリケーションから SMTP でメールを配送することはできず、代わりに REST API から送信できます。ログインはなく接続は平文 HTTP のため、ポートに到達できる人は誰でもキャプチャしたメールの閲覧・送信・削除ができます。信頼できる LAN 内でのみ使用し、インターネットに公開しないでください。初回ダウンロードは約 18 MB です。"
+
+[de-de]
+name = "Mailpit"
+auth = "__PUBLISHER__"
+descript = "Mailpit ist ein E-Mail- und SMTP-Testwerkzeug für Entwickler auf Ihrem TerraMaster NAS, das Testnachrichten in einem einzigen Container erfasst und über eine Weboberfläche und REST-API anzeigt. Gepackt aus dem offiziellen Mailpit-Container-Image (MIT); erfasste Nachrichten werden im TOS-Datenordner gespeichert (standardmäßig werden die neuesten 500 aufbewahrt). Nur der Port der Weboberfläche wird veröffentlicht: Der SMTP-Port (1025) und POP3 werden nicht veröffentlicht, sodass Anwendungen keine E-Mails per SMTP aus dem LAN zustellen können; Nachrichten können stattdessen über die REST-API gesendet werden. Es gibt keine Anmeldung und die Verbindung ist unverschlüsseltes HTTP, sodass jeder, der den Port erreichen kann, erfasste Nachrichten ansehen, senden und löschen kann. Nur im vertrauenswürdigen LAN verwenden, niemals dem Internet aussetzen. Der erste Download beträgt etwa 18 MB."
+
+[fr-fr]
+name = "Mailpit"
+auth = "__PUBLISHER__"
+descript = "Mailpit est un outil de test d'e-mail et SMTP pour développeurs sur votre NAS TerraMaster, capturant les messages de test dans un seul conteneur avec une interface web et une API REST pour les consulter. Packagé à partir de l'image de conteneur officielle Mailpit (MIT) ; les messages capturés sont stockés dans le dossier de données TOS (les 500 plus récents sont conservés par défaut). Seul le port de l'interface web est publié : le port SMTP (1025) et POP3 ne sont pas publiés, les applications ne peuvent donc pas y livrer de courrier en SMTP depuis le réseau local ; les messages peuvent être envoyés via l'API REST. Il n'y a aucune connexion et la liaison est en HTTP en clair, donc quiconque peut atteindre le port peut consulter, envoyer et supprimer les messages capturés. Réseau local de confiance uniquement, ne l'exposez jamais à Internet. Le premier téléchargement est d'environ 18 Mo."
+
+[it-it]
+name = "Mailpit"
+auth = "__PUBLISHER__"
+descript = "Mailpit è uno strumento di test e-mail e SMTP per sviluppatori sul tuo NAS TerraMaster, che cattura i messaggi di test in un singolo container con interfaccia web e API REST per visualizzarli. Pacchettizzato dall'immagine container ufficiale di Mailpit (MIT); i messaggi catturati sono salvati nella cartella dati TOS (per impostazione predefinita vengono conservati i 500 più recenti). Viene pubblicata solo la porta dell'interfaccia web: la porta SMTP (1025) e POP3 non sono pubblicate, quindi le applicazioni non possono consegnare posta tramite SMTP dalla LAN; i messaggi possono essere inviati tramite l'API REST. Non c'è accesso e la connessione è HTTP in chiaro, quindi chiunque possa raggiungere la porta può visualizzare, inviare ed eliminare i messaggi catturati. Solo LAN fidata, non esporlo mai a Internet. Il primo download è di circa 18 MB."
+
+[es-es]
+name = "Mailpit"
+auth = "__PUBLISHER__"
+descript = "Mailpit es una herramienta de prueba de correo electrónico y SMTP para desarrolladores en tu NAS TerraMaster, que captura mensajes de prueba en un solo contenedor con interfaz web y API REST para verlos. Empaquetado desde la imagen de contenedor oficial de Mailpit (MIT); los mensajes capturados se guardan en la carpeta de datos de TOS (por defecto se conservan los 500 más recientes). Solo se publica el puerto de la interfaz web: el puerto SMTP (1025) y POP3 no se publican, por lo que las aplicaciones no pueden entregar correo por SMTP desde la LAN; los mensajes pueden enviarse mediante la API REST. No hay inicio de sesión y la conexión es HTTP sin cifrar, por lo que cualquiera que pueda llegar al puerto puede ver, enviar y borrar los mensajes capturados. Solo en una LAN de confianza, nunca lo expongas a Internet. La primera descarga es de unos 18 MB."
+
+[hu-hu]
+name = "Mailpit"
+auth = "__PUBLISHER__"
+descript = "A Mailpit fejlesztőknek készült e-mail- és SMTP-tesztelő eszköz a TerraMaster NAS-on, amely egyetlen konténerben rögzíti a tesztüzeneteket, webes felülettel és REST API-val a megtekintésükhöz. A hivatalos Mailpit konténerképből csomagolva (MIT); a rögzített üzenetek a TOS adatmappában tárolódnak (alapértelmezés szerint a legutóbbi 500 marad meg). Csak a webes felület portja kerül közzétételre: az SMTP-port (1025) és a POP3 nincs közzétéve, így az alkalmazások nem tudnak SMTP-n keresztül levelet kézbesíteni a LAN-ról; az üzenetek helyette a REST API-n küldhetők. Nincs bejelentkezés, és a kapcsolat titkosítatlan HTTP, így bárki, aki eléri a portot, megtekintheti, elküldheti és törölheti a rögzített üzeneteket. Csak megbízható LAN-on használja, soha ne tegye ki az internetnek. Az első letöltés körülbelül 18 MB."
+
+[pl-pl]
+name = "Mailpit"
+auth = "__PUBLISHER__"
+descript = "Mailpit to narzędzie do testowania poczty e-mail i SMTP dla programistów na Twoim NAS TerraMaster, przechwytujące wiadomości testowe w jednym kontenerze z interfejsem webowym i API REST do ich przeglądania. Spakowany z oficjalnego obrazu kontenera Mailpit (MIT); przechwycone wiadomości są zapisywane w folderze danych TOS (domyślnie zachowywanych jest 500 najnowszych). Publikowany jest tylko port interfejsu webowego: port SMTP (1025) i POP3 nie są publikowane, więc aplikacje nie mogą dostarczać poczty przez SMTP z sieci LAN; wiadomości można wysyłać przez API REST. Nie ma logowania, a połączenie to zwykłe HTTP, więc każdy, kto może dotrzeć do portu, może przeglądać, wysyłać i usuwać przechwycone wiadomości. Tylko zaufana sieć LAN, nigdy nie wystawiaj go do Internetu. Pierwsze pobranie to około 18 MB."
+
+[tr-tr]
+name = "Mailpit"
+auth = "__PUBLISHER__"
+descript = "Mailpit, TerraMaster NAS'ınızda geliştiriciler için bir e-posta ve SMTP test aracıdır; test mesajlarını tek bir kapsayıcıda yakalar ve web arayüzü ile REST API üzerinden görüntülemenizi sağlar. Resmi Mailpit kapsayıcı görüntüsünden paketlenmiştir (MIT); yakalanan mesajlar TOS veri klasöründe saklanır (varsayılan olarak en son 500 mesaj tutulur). Yalnızca web arayüzü bağlantı noktası yayınlanır: SMTP bağlantı noktası (1025) ve POP3 yayınlanmaz, bu nedenle uygulamalar LAN üzerinden SMTP ile posta teslim edemez; mesajlar bunun yerine REST API üzerinden gönderilebilir. Giriş yoktur ve bağlantı düz HTTP'dir, bu nedenle bağlantı noktasına ulaşabilen herkes yakalanan mesajları görüntüleyebilir, gönderebilir ve silebilir. Yalnızca güvenilir LAN'da kullanın, asla internete açmayın. İlk indirme yaklaşık 18 MB'dir."
+
+[ru-ru]
+name = "Mailpit"
+auth = "__PUBLISHER__"
+descript = "Mailpit — это инструмент тестирования электронной почты и SMTP для разработчиков на вашем NAS TerraMaster, перехватывающий тестовые сообщения в одном контейнере с веб-интерфейсом и REST API для их просмотра. Упаковано из официального образа контейнера Mailpit (MIT); перехваченные сообщения хранятся в папке данных TOS (по умолчанию сохраняются последние 500). Публикуется только порт веб-интерфейса: порт SMTP (1025) и POP3 не публикуются, поэтому приложения не могут доставлять почту по SMTP из локальной сети; сообщения можно отправлять через REST API. Входа нет, а соединение — обычный HTTP, поэтому любой, кто может достичь порта, может просматривать, отправлять и удалять перехваченные сообщения. Только доверенная локальная сеть, никогда не открывайте доступ из Интернета. Первая загрузка составляет около 18 МБ."
+
+[pt-pt]
+name = "Mailpit"
+auth = "__PUBLISHER__"
+descript = "O Mailpit é uma ferramenta de teste de e-mail e SMTP para programadores no seu NAS TerraMaster, capturando mensagens de teste num único contentor com interface web e API REST para as ver. Empacotado a partir da imagem de contentor oficial do Mailpit (MIT); as mensagens capturadas são guardadas na pasta de dados TOS (por predefinição são mantidas as 500 mais recentes). Apenas a porta da interface web é publicada: a porta SMTP (1025) e o POP3 não são publicados, pelo que as aplicações não podem entregar correio por SMTP a partir da LAN; as mensagens podem ser enviadas através da API REST. Não há início de sessão e a ligação é HTTP simples, pelo que qualquer pessoa que consiga alcançar a porta pode ver, enviar e apagar as mensagens capturadas. Apenas LAN fidedigna, nunca o exponha à Internet. O primeiro download é de cerca de 18 MB."
+
+[cs-cz]
+name = "Mailpit"
+auth = "__PUBLISHER__"
+descript = "Mailpit je nástroj pro testování e-mailu a SMTP pro vývojáře na vašem NAS TerraMaster, který zachycuje testovací zprávy v jednom kontejneru s webovým rozhraním a REST API pro jejich prohlížení. Zabalen z oficiálního kontejnerového obrazu Mailpit (MIT); zachycené zprávy se ukládají do datové složky TOS (ve výchozím nastavení se uchovává 500 nejnovějších). Publikuje se pouze port webového rozhraní: port SMTP (1025) a POP3 se nepublikují, takže aplikace nemohou doručovat poštu přes SMTP z LAN; zprávy lze odesílat přes REST API. Není zde přihlášení a připojení je prosté HTTP, takže kdokoli, kdo se dostane na port, může zachycené zprávy prohlížet, odesílat a mazat. Pouze důvěryhodná LAN, nikdy nevystavujte internetu. První stažení má asi 18 MB."
+
+[da-dk]
+name = "Mailpit"
+auth = "__PUBLISHER__"
+descript = "Mailpit er et e-mail- og SMTP-testværktøj til udviklere på din TerraMaster NAS, som fanger testbeskeder i en enkelt container med webgrænseflade og REST API til at se dem. Pakket fra det officielle Mailpit-containerimage (MIT); fangede beskeder gemmes i TOS-datamappen (som standard beholdes de seneste 500). Kun webgrænsefladens port offentliggøres: SMTP-porten (1025) og POP3 offentliggøres ikke, så programmer kan ikke levere post via SMTP fra LAN'et; beskeder kan i stedet sendes via REST API'et. Der er ingen login, og forbindelsen er almindelig HTTP, så enhver, der kan nå porten, kan se, sende og slette fangede beskeder. Kun betroet LAN, udsæt den aldrig for internettet. Den første download er omkring 18 MB."
+
+[nl-nl]
+name = "Mailpit"
+auth = "__PUBLISHER__"
+descript = "Mailpit is een e-mail- en SMTP-testtool voor ontwikkelaars op uw TerraMaster NAS, die testberichten in één container vastlegt met een webinterface en REST API om ze te bekijken. Verpakt uit de officiële Mailpit-containerimage (MIT); vastgelegde berichten worden opgeslagen in de TOS-gegevensmap (standaard worden de recentste 500 bewaard). Alleen de poort van de webinterface wordt gepubliceerd: de SMTP-poort (1025) en POP3 worden niet gepubliceerd, dus applicaties kunnen geen mail via SMTP vanaf het LAN afleveren; berichten kunnen in plaats daarvan via de REST API worden verzonden. Er is geen login en de verbinding is gewoon HTTP, dus iedereen die de poort kan bereiken, kan vastgelegde berichten bekijken, verzenden en verwijderen. Alleen vertrouwd LAN, stel het nooit bloot aan internet. De eerste download is ongeveer 18 MB."
+
+[nb-no]
+name = "Mailpit"
+auth = "__PUBLISHER__"
+descript = "Mailpit er et e-post- og SMTP-testverktøy for utviklere på TerraMaster NAS-en din, som fanger testmeldinger i én container med webgrensesnitt og REST API for å se dem. Pakket fra det offisielle Mailpit-containerbildet (MIT); fangede meldinger lagres i TOS-datamappen (som standard beholdes de siste 500). Bare porten til webgrensesnittet publiseres: SMTP-porten (1025) og POP3 publiseres ikke, så programmer kan ikke levere e-post via SMTP fra LAN-et; meldinger kan i stedet sendes via REST API-et. Det er ingen pålogging og tilkoblingen er vanlig HTTP, så alle som kan nå porten kan se, sende og slette fangede meldinger. Bare betrodd LAN, aldri eksponer den for internett. Den første nedlastingen er omtrent 18 MB."
+
+[sv-se]
+name = "Mailpit"
+auth = "__PUBLISHER__"
+descript = "Mailpit är ett e-post- och SMTP-testverktyg för utvecklare på din TerraMaster NAS, som fångar testmeddelanden i en enda container med webbgränssnitt och REST API för att visa dem. Paketerat från den officiella Mailpit-containerbilden (MIT); fångade meddelanden lagras i TOS-datamappen (som standard behålls de senaste 500). Endast webbgränssnittets port publiceras: SMTP-porten (1025) och POP3 publiceras inte, så program kan inte leverera e-post via SMTP från LAN:et; meddelanden kan i stället skickas via REST API:et. Det finns ingen inloggning och anslutningen är vanlig HTTP, så alla som kan nå porten kan visa, skicka och radera fångade meddelanden. Endast betrott LAN, exponera den aldrig för internet. Den första nedladdningen är cirka 18 MB."
+
+[el-gr]
+name = "Mailpit"
+auth = "__PUBLISHER__"
+descript = "Το Mailpit είναι ένα εργαλείο δοκιμής email και SMTP για προγραμματιστές στο TerraMaster NAS σας, που καταγράφει δοκιμαστικά μηνύματα σε ένα μόνο κοντέινερ με διεπαφή ιστού και REST API για την προβολή τους. Συσκευασμένο από την επίσημη εικόνα κοντέινερ Mailpit (MIT)· τα καταγεγραμμένα μηνύματα αποθηκεύονται στον φάκελο δεδομένων TOS (από προεπιλογή διατηρούνται τα 500 πιο πρόσφατα). Δημοσιεύεται μόνο η θύρα της διεπαφής ιστού: η θύρα SMTP (1025) και το POP3 δεν δημοσιεύονται, επομένως οι εφαρμογές δεν μπορούν να παραδώσουν αλληλογραφία μέσω SMTP από το LAN· τα μηνύματα μπορούν να σταλούν μέσω του REST API. Δεν υπάρχει σύνδεση και η σύνδεση είναι απλό HTTP, οπότε όποιος μπορεί να φτάσει στη θύρα μπορεί να δει, να στείλει και να διαγράψει καταγεγραμμένα μηνύματα. Μόνο αξιόπιστο LAN, μην το εκθέτετε ποτέ στο διαδίκτυο. Η πρώτη λήψη είναι περίπου 18 MB."
+
+[ro-ro]
+name = "Mailpit"
+auth = "__PUBLISHER__"
+descript = "Mailpit este un instrument de testare e-mail și SMTP pentru dezvoltatori pe NAS-ul dvs. TerraMaster, capturând mesaje de test într-un singur container cu interfață web și API REST pentru vizualizare. Ambalat din imaginea oficială de container Mailpit (MIT); mesajele capturate sunt stocate în folderul de date TOS (implicit se păstrează cele mai recente 500). Se publică doar portul interfeței web: portul SMTP (1025) și POP3 nu sunt publicate, astfel încât aplicațiile nu pot livra e-mail prin SMTP din LAN; mesajele pot fi trimise prin API-ul REST. Nu există autentificare și conexiunea este HTTP simplu, astfel încât oricine poate ajunge la port poate vizualiza, trimite și șterge mesajele capturate. Doar LAN de încredere, nu-l expuneți niciodată la internet. Prima descărcare este de aproximativ 18 MB."
+
+[th-th]
+name = "Mailpit"
+auth = "__PUBLISHER__"
+descript = "Mailpit เป็นเครื่องมือทดสอบอีเมลและ SMTP สำหรับนักพัฒนาบน TerraMaster NAS ของคุณ จับข้อความทดสอบในคอนเทนเนอร์เดียวพร้อมอินเทอร์เฟซเว็บและ REST API สำหรับดูข้อความ แพ็กเกจจากอิมเมจคอนเทนเนอร์ Mailpit อย่างเป็นทางการ (MIT) ข้อความที่จับได้จะถูกเก็บไว้ในโฟลเดอร์ข้อมูล TOS (โดยค่าเริ่มต้นเก็บล่าสุด 500 ข้อความ) เผยแพร่เฉพาะพอร์ตอินเทอร์เฟซเว็บเท่านั้น พอร์ต SMTP (1025) และ POP3 ไม่ได้เผยแพร่ ดังนั้นแอปพลิเคชันจึงไม่สามารถส่งเมลผ่าน SMTP จาก LAN ได้ แต่สามารถส่งข้อความผ่าน REST API แทนได้ ไม่มีการเข้าสู่ระบบและการเชื่อมต่อเป็น HTTP ธรรมดา ดังนั้นใครก็ตามที่เข้าถึงพอร์ตได้สามารถดู ส่ง และลบข้อความที่จับได้ ใช้เฉพาะ LAN ที่เชื่อถือได้เท่านั้น อย่าเปิดสู่อินเทอร์เน็ต การดาวน์โหลดครั้งแรกประมาณ 18 MB"
+
+[vi-vn]
+name = "Mailpit"
+auth = "__PUBLISHER__"
+descript = "Mailpit là công cụ kiểm thử email và SMTP cho nhà phát triển trên NAS TerraMaster của bạn, thu thập thư kiểm thử trong một container duy nhất với giao diện web và REST API để xem. Được đóng gói từ image container Mailpit chính thức (MIT); thư thu thập được lưu trong thư mục dữ liệu TOS (mặc định giữ 500 thư gần nhất). Chỉ cổng giao diện web được công bố: cổng SMTP (1025) và POP3 không được công bố, vì vậy ứng dụng không thể gửi thư qua SMTP từ LAN; thay vào đó thư có thể được gửi qua REST API. Không có đăng nhập và kết nối là HTTP thuần, vì vậy bất kỳ ai truy cập được cổng đều có thể xem, gửi và xóa thư đã thu thập. Chỉ dùng trong LAN tin cậy, không bao giờ mở ra internet. Lần tải đầu tiên khoảng 18 MB."
+
+[id-id]
+name = "Mailpit"
+auth = "__PUBLISHER__"
+descript = "Mailpit adalah alat pengujian email dan SMTP untuk pengembang di NAS TerraMaster Anda, menangkap pesan uji dalam satu kontainer dengan antarmuka web dan REST API untuk melihatnya. Dikemas dari image kontainer resmi Mailpit (MIT); pesan yang ditangkap disimpan di folder data TOS (secara default 500 pesan terbaru disimpan). Hanya port antarmuka web yang diterbitkan: port SMTP (1025) dan POP3 tidak diterbitkan, sehingga aplikasi tidak dapat mengirim email melalui SMTP dari LAN; pesan dapat dikirim melalui REST API. Tidak ada login dan koneksinya HTTP biasa, sehingga siapa pun yang dapat mencapai port dapat melihat, mengirim, dan menghapus pesan yang ditangkap. Hanya LAN tepercaya, jangan pernah mengeksposnya ke internet. Unduhan pertama sekitar 18 MB."
+
+[ar-sa]
+name = "Mailpit"
+auth = "__PUBLISHER__"
+descript = "Mailpit هي أداة اختبار بريد إلكتروني وSMTP للمطورين على NAS TerraMaster الخاص بك، تلتقط رسائل الاختبار في حاوية واحدة مع واجهة ويب وREST API لعرضها. مُعبأة من صورة حاوية Mailpit الرسمية (MIT)؛ تُحفظ الرسائل الملتقطة في مجلد بيانات TOS (يُحتفظ افتراضيًا بأحدث 500 رسالة). يُنشر منفذ واجهة الويب فقط: منفذ SMTP (1025) وPOP3 غير منشورين، لذا لا تستطيع التطبيقات تسليم البريد عبر SMTP من الشبكة المحلية؛ يمكن إرسال الرسائل عبر REST API بدلًا من ذلك. لا يوجد تسجيل دخول والاتصال HTTP عادي، لذا يمكن لأي شخص يصل إلى المنفذ عرض الرسائل الملتقطة وإرسالها وحذفها. شبكة محلية موثوقة فقط، لا تعرّضه للإنترنت أبدًا. التنزيل الأول حوالي 18 MB."
+
+[he-il]
+name = "Mailpit"
+auth = "__PUBLISHER__"
+descript = "Mailpit הוא כלי בדיקת דואר אלקטרוני ו-SMTP למפתחים ב-NAS TerraMaster שלך, הלוכד הודעות בדיקה במכולה אחת עם ממשק אינטרנט ו-REST API לצפייה בהן. ארוז מתמונת המכולה הרשמית של Mailpit (MIT); ההודעות שנלכדו נשמרות בתיקיית הנתונים של TOS (כברירת מחדל נשמרות 500 האחרונות). רק יציאת ממשק האינטרנט מתפרסמת: יציאת SMTP (1025) ו-POP3 אינן מתפרסמות, כך שיישומים אינם יכולים למסור דואר ב-SMTP מה-LAN; ניתן לשלוח הודעות דרך REST API במקום זאת. אין כניסה והחיבור הוא HTTP רגיל, כך שכל מי שיכול להגיע ליציאה יכול לצפות, לשלוח ולמחוק הודעות שנלכדו. LAN מהימן בלבד, לעולם אל תחשוף אותו לאינטרנט. ההורדה הראשונה היא כ-18 MB."

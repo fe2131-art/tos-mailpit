@@ -8,15 +8,15 @@ services:
     image: axllent/mailpit:v1.34.1
     container_name: __APP_ID__
     restart: unless-stopped
+    # Mailpit's message database lives here. Mounting
+    # the TOS data folder keeps captured messages
+    # across restarts and upgrades. An empty data
+    # folder is safe: Mailpit creates its database on
+    # first start. Captured messages can contain
+    # sensitive test content, so keep this folder
+    # private and back it up with the rest of the NAS
+    # data.
     volumes:
-      # Mailpit's message database lives here. Mounting
-      # the TOS data folder keeps captured messages
-      # across restarts and upgrades. An empty data
-      # folder is safe: Mailpit creates its database on
-      # first start. Captured messages can contain
-      # sensitive test content, so keep this folder
-      # private and back it up with the rest of the NAS
-      # data.
       - /Volume1/DockerAppData/__APP_ID__/data:/data
     # Web interface port only (8025 inside the
     # container): the web UI and the REST API are both
@@ -33,16 +33,23 @@ services:
       - "18154:8025"
     environment:
       - TZ=${TZ:-Asia/Shanghai}
-    # No user: field — the image declares no User and
-    # its entrypoint is the Mailpit binary itself, so
-    # it runs as root as upstream ships it and can
-    # write the TOS data folder as created.
-    # The only command flag is upstream-documented:
+    # V1 fix 2026-12-14: the image declares no User
+    # and its entrypoint is the Mailpit binary itself.
+    # Runs as 1000:1000; the TOS installer chowns the
+    # data folder to this user, so the message
+    # database stays writable without root.
+    user: "1000:1000"
+    # The only command flags are upstream-documented:
     # --database points the message database at the
     # mounted TOS data folder (without it Mailpit uses
     # a temporary database). Everything else is
     # upstream's default, including keeping the most
-    # recent 500 messages. No credential is packaged
+    # recent 500 messages. --disable-version-check is
+    # added (V1 rectification 2026-12-15): Mailpit's
+    # automatic version check is on by default and
+    # contacts GitHub for new releases, so it is
+    # disabled to keep the api_disclosure true. No
+    # credential is packaged
     # and no login is configured: upstream ships with
     # web UI / API authentication off unless an auth
     # file is given, so anyone who can reach the port
@@ -50,7 +57,7 @@ services:
     # plain HTTP — trusted LAN only, never expose it
     # to the internet (see the .lang, disclosed in all
     # 26 languages).
-    command: ["--database", "/data/mailpit.db"]
+    command: ["--database", "/data/mailpit.db", "--disable-version-check"]
     healthcheck:
       # The image's own built-in healthcheck command:
       # `mailpit readyz` connects to the /readyz
